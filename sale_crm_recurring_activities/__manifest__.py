@@ -6,8 +6,8 @@
     "author": "PyTech SRL, Odoo Community Association (OCA)",
     "license": "AGPL-3",
     "website": "https://github.com/OCA/crm",
-    "category": "Hidden",
-    "version": "16.0.1.0.0",
+    "category": "Customer Relationship Management",
+    "version": "18.0.1.0.0",
     "depends": [
         "sale_crm",
     ],
@@ -16,5 +16,4 @@
         "security/ir_rules.xml",
         "views/crm_recurring_activity_views.xml",
     ],
-    "installable": True,
 }

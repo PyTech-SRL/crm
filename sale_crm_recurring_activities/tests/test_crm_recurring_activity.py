@@ -1,9 +1,11 @@
 from odoo import Command
 from odoo.exceptions import ValidationError
-from odoo.tests.common import RecordCapturer, TransactionCase, new_test_user
+from odoo.tests.common import RecordCapturer, new_test_user
+
+from odoo.addons.base.tests.common import BaseCommon
 
 
-class TestCrmRecurringActivity(TransactionCase):
+class TestCrmRecurringActivity(BaseCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
