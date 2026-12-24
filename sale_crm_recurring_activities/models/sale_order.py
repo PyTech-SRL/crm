@@ -16,7 +16,7 @@ class SaleOrder(models.Model):
                 crm_opportunity.sudo().activity_schedule(
                     date_deadline=fields.Date.today()
                     + timedelta(days=item.scheduled_days),
-                    summary=item.summary,
+                    summary=f"{item.summary} created for SO: {order.name}",
                     note=item.note,
                     activity_type_id=item.activity_type_id.id,
                     user_id=item.user_id.id,

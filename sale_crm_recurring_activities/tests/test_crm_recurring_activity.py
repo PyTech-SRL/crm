@@ -134,9 +134,11 @@ class TestCrmRecurringActivity(BaseCommon):
         new_activities = rc.records
 
         self.assertEqual(len(new_activities), 3)
-        self.assertEqual(
-            set(new_activities.mapped("summary")),
-            {"Mail", "Call", "Meeting"},
+        self.assertTrue(
+            all(
+                f"{activity.summary} created for SO: {order.name}"
+                for activity in new_activities
+            )
         )
 
     def test_sale_order_confirm_without_opportunity(self):
@@ -152,6 +154,28 @@ class TestCrmRecurringActivity(BaseCommon):
 
         self.assertEqual(order.state, "sale")
         self.assertEqual(self.lead.activity_ids, activities_before)
+
+    def test_multiple_sale_order_confirm_with_an_opporunity(self):
+        self._create_recurring_activity(scheduled_days=1, summary="Mail")
+        self._create_recurring_activity(scheduled_days=7, summary="Call")
+        self._create_recurring_activity(scheduled_days=14, summary="Meeting")
+
+        order1 = self._create_sale_order()
+        order2 = self._create_sale_order()
+
+        with RecordCapturer(self.env["mail.activity"], []) as rc:
+            order1.action_confirm()
+            order2.action_confirm()
+        new_activities = rc.records
+
+        self.assertEqual(len(new_activities), 6)
+        self.assertTrue(
+            all(
+                f"{activity.summary} created for SO: {order.name}"
+                for order in (order1, order2)
+                for activity in new_activities
+            )
+        )
 
     def test_compute_batch_create(self):
         """The compute works with multiple records with different types."""

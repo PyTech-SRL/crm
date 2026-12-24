@@ -14,7 +14,7 @@ class CrmRecurringActivity(models.Model):
     activity_type_id = fields.Many2one(
         "mail.activity.type",
         ondelete="restrict",
-        domain="[('res_model', 'in', [False, 'crm.lead'])]",
+        domain="[('res_model', 'in', (False, 'crm.lead'))]",
     )
     user_id = fields.Many2one(
         "res.users",
