@@ -75,6 +75,21 @@ class TestCrmRecurringActivity(BaseCommon):
         vals.update(kwargs)
         return self.env["crm.recurring.activity"].create(vals)
 
+    def _create_sale_order(self, **kwargs):
+        action = self.lead.action_sale_quotations_new()
+        vals = {
+            "order_line": [
+                Command.create(
+                    {
+                        "product_id": self.product.id,
+                        "product_uom_qty": 1,
+                    }
+                ),
+            ]
+        }
+        vals.update(kwargs)
+        return self.env["sale.order"].with_context(**action["context"]).create(vals)
+
     def test_create_recurring_activity(self):
         """The recurring activity is created using the specified values,
         and the fields take their default values from the activity type.
@@ -112,23 +127,7 @@ class TestCrmRecurringActivity(BaseCommon):
         self._create_recurring_activity(scheduled_days=7, summary="Call")
         self._create_recurring_activity(scheduled_days=14, summary="Meeting")
 
-        action = self.lead.action_sale_quotations_new()
-        order = (
-            self.env["sale.order"]
-            .with_context(**action["context"])
-            .create(
-                {
-                    "order_line": [
-                        Command.create(
-                            {
-                                "product_id": self.product.id,
-                                "product_uom_qty": 1,
-                            }
-                        ),
-                    ],
-                }
-            )
-        )
+        order = self._create_sale_order()
 
         with RecordCapturer(self.env["mail.activity"], []) as rc:
             order.action_confirm()
@@ -146,24 +145,7 @@ class TestCrmRecurringActivity(BaseCommon):
         """
         self._create_recurring_activity()
 
-        action = self.lead.action_sale_quotations_new()
-        order = (
-            self.env["sale.order"]
-            .with_context(**action["context"])
-            .create(
-                {
-                    "opportunity_id": None,
-                    "order_line": [
-                        Command.create(
-                            {
-                                "product_id": self.product.id,
-                                "product_uom_qty": 1,
-                            }
-                        ),
-                    ],
-                }
-            )
-        )
+        order = self._create_sale_order(opportunity_id=None)
 
         activities_before = self.lead.activity_ids
         order.action_confirm()
