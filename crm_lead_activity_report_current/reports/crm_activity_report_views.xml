@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    ~ Copyright 2026 Simone Rubino - PyTech
+    ~ License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+-->
+<odoo>
+    <record id="crm_activity_report_view_tree" model="ir.ui.view">
+        <field name="name">Add activity fields in Activity report list view</field>
+        <field name="model">crm.activity.report</field>
+        <field name="inherit_id" ref="crm.crm_activity_report_view_tree" />
+        <field name="arch" type="xml">
+            <list position="inside">
+                <field name="activity_id" optional="hide" />
+                <field name="priority" />
+                <field name="probability" optional="hide" />
+                <field name="activity_date_deadline" optional="hide" />
+            </list>
+        </field>
+    </record>
+</odoo>
